@@ -39,35 +39,23 @@
     {% endif %}
 
     {% if post.collection == 'education' %}
-      <div style="margin-top: 0.35em; margin-bottom: 0.45em; line-height: 1.55;">
+      <div class="page__date" style="display: grid; grid-template-columns: auto auto 1fr; column-gap: 0.5em; row-gap: 0.2em; align-items: baseline;">
         {% if post.venue %}
-          <div style="display: flex; align-items: baseline; gap: 0.6em; margin-bottom: 0.2em;">
-            <span style="width: 1.3em; text-align: center; flex-shrink: 0;"><i class="fa fa-graduation-cap" aria-hidden="true"></i></span>
-            <strong style="min-width: 8.5em; flex-shrink: 0;">Institution:</strong>
-            <span>{{ post.venue }}{% if post.location %}, {{ post.location }}{% endif %}</span>
-          </div>
+          <i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i>
+          <strong>Institution:</strong>
+          <span>{{ post.venue }}{% if post.venue and post.location %}, {% endif %}{{ post.location }}</span>
         {% endif %}
 
         {% if post.dates or post.date %}
-          <div style="display: flex; align-items: baseline; gap: 0.6em; margin-bottom: 0.2em;">
-            <span style="width: 1.3em; text-align: center; flex-shrink: 0;"><i class="fa fa-calendar" aria-hidden="true"></i></span>
-            <strong style="min-width: 8.5em; flex-shrink: 0;">Dates:</strong>
-            <span>
-              {% if post.dates %}
-                {{ post.dates }}
-              {% else %}
-                {{ post.date | date: "%B %Y" }}
-              {% endif %}
-            </span>
-          </div>
+          <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
+          <strong>Dates:</strong>
+          <span>{% if post.dates %}{{ post.dates }}{% else %}{{ post.date | date: "%B %Y" }}{% endif %}</span>
         {% endif %}
 
-        {% if post.supervisor %}
-          <div style="display: flex; align-items: baseline; gap: 0.6em; margin-bottom: 0.2em;">
-            <span style="width: 1.3em; text-align: center; flex-shrink: 0;"></span>
-            <strong style="min-width: 8.5em; flex-shrink: 0;">Supervisor:</strong>
-            <span>{{ post.supervisor }}</span>
-          </div>
+        {% if post.advisor %}
+          <i class="fa fa-fw" aria-hidden="true"></i>
+          <strong>Advisor:</strong>
+          <span>{{ post.advisor }}</span>
         {% endif %}
 
         {% assign work_title = post.thesis | default: post.dissertation %}
@@ -78,11 +66,9 @@
           {% else %}
             {% assign work_label = "Thesis" %}
           {% endif %}
-          <div style="display: flex; align-items: baseline; gap: 0.6em; margin-bottom: 0.2em;">
-            <span style="width: 1.3em; text-align: center; flex-shrink: 0;"></span>
-            <strong style="min-width: 8.5em; flex-shrink: 0;">{{ work_label }}:</strong>
-            <span><em>{{ work_title }}</em></span>
-          </div>
+          <i class="fa fa-fw" aria-hidden="true"></i>
+          <strong>{{ work_label }}:</strong>
+          <span><em>{{ work_title }}</em></span>
         {% endif %}
       </div>
     {% elsif post.collection == 'teaching' %}
