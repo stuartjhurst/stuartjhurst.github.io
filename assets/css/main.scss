@@ -148,3 +148,28 @@ table.borderless-table td:last-child {
     padding: 0.15em 0;
   }
 }
+
+/* ==========================================================================
+   Education layout body and h3 heading sizing
+   ========================================================================== */
+
+.page__content .education-body {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.page__content .education-body p,
+.page__content .education-body li,
+.page__content .education-body table.borderless-table,
+.page__content .education-body table.borderless-table th,
+.page__content .education-body table.borderless-table td {
+  font-size: 1em !important;
+  line-height: 1.5;
+}
+
+.page__content .education-body h3 {
+  font-size: 22px !important;
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
