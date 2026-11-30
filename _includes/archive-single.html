@@ -38,7 +38,22 @@
       <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
 
-    {% if post.collection == 'teaching' %}
+    {% if post.collection == 'education' %}
+      {% if post.venue %}
+        <p class="page__meta" style="margin-bottom: 0.2em;">
+          [<i class="fa fa-graduation-cap" aria-hidden="true"></i>] {{ post.venue }}{% if post.location %}, {{ post.location }}{% endif %}
+        </p>
+      {% endif %}
+      {% if post.dates %}
+        <p class="page__meta" style="margin-top: 0; margin-bottom: 0.25em;">
+          [<i class="fa fa-calendar" aria-hidden="true"></i>] {{ post.dates }}
+        </p>
+      {% elsif post.date %}
+        <p class="page__meta" style="margin-top: 0; margin-bottom: 0.25em;">
+          [<i class="fa fa-calendar" aria-hidden="true"></i>] {{ post.date | date: "%B %Y" }}
+        </p>
+      {% endif %}
+    {% elsif post.collection == 'teaching' %}
       {% capture teaching_parts %}{% endcapture %}
       {% if post.role %}{% capture teaching_parts %}{{ teaching_parts }}{{ post.role }}:::{% endcapture %}{% endif %}
       {% if post.term %}{% capture teaching_parts %}{{ teaching_parts }}{{ post.term }}:::{% endcapture %}{% endif %}
@@ -88,7 +103,7 @@
           {% endif %}
         </p>
       {% endif %}
-    {% else %}
+    {% elsif post.collection != 'education' %}
       {% include /components/citations.html
           citation=post.citation
           paperurl=post.paperurl
