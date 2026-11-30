@@ -100,8 +100,19 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
-        {{ content }}
+        <div class="education-body">
+          {{ content }}
+        </div>
       </section>
+
+      <style>
+        .education-body p,
+        .education-body li,
+        .education-body table.borderless-table {
+          font-size: 0.9rem; /* Tweak to taste, e.g., 0.85rem or 0.95rem */
+          line-height: 1.5;
+        }
+      </style>
 
       <footer class="page__meta">
         {% if site.data.ui-text[site.locale].meta_label %}
