@@ -84,6 +84,11 @@
 }
 
 /* Borderless tables for degree module lists */
+.page__content .borderless-table table {
+  table-layout: fixed;
+  width: 100%;
+}
+
 .page__content .borderless-table table,
 .page__content .borderless-table thead,
 .page__content .borderless-table tbody,
@@ -103,4 +108,17 @@
   padding-bottom: 0.25em;
   text-align: left;
   vertical-align: top;
+}
+
+.page__content .borderless-table th:first-child,
+.page__content .borderless-table td:first-child {
+  width: 10.5em; /* Adjust to fit your longest module code */
+}
+
+@media (max-width: 600px) {
+  .page__content .borderless-table th:first-child,
+  .page__content .borderless-table td:first-child {
+    width: 8.5em;
+    padding-right: 0.75em;
+  }
 }
