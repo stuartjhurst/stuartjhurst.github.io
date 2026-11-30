@@ -20,8 +20,8 @@ layout: default
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date_to_xmlschema }}">{% endif %}
-    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%Y-%m-%d" }}">{% endif %}
+    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
+    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
 
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
@@ -30,72 +30,17 @@ layout: default
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <div class="page__date" style="display: grid; grid-template-columns: auto 1fr; column-gap: 0.75em; row-gap: 0.2em; align-items: baseline;">
-            {% if page.role %}
-              <strong>Role:</strong>
-              <span>{{ page.role }}</span>
-            {% endif %}
-            {% if page.type %}
-              <strong>Unit Type:</strong>
-              <span>{{ page.type }}</span>
-            {% endif %}
-            {% if page.term %}
-              <strong>Term:</strong>
-              <span>{{ page.term }}</span>
-            {% endif %}
-            {% if page.venue %}
-              <strong>Venue:</strong>
-              <span>{{ page.venue }}</span>
-            {% endif %}
-          </div>
-        {% elsif page.collection == 'publications' %}
-          {% assign doi_clean = nil %}
-          {% if page.doi %}
-            {% assign doi_clean = page.doi | remove: "https://doi.org/" | remove: "http://doi.org/" %}
+          {% if page.modified %}
+            <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Updated:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
           {% endif %}
-          {% if page.citationnotitle or doi_clean %}
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75em; margin-top: 0.25em; margin-bottom: 1.5em;">
-              <div style="flex: 1 1 60%; min-width: 14em;">
-                {% if page.citationnotitle %}{{ page.citationnotitle | markdownify | remove: "<p>" | remove: "</p>" }}{% endif %}
-              </div>
-              {% if doi_clean %}
-                <div style="margin-left: auto; text-align: right; white-space: nowrap;">
-                  <a href="https://doi.org/{{ doi_clean }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-doi ai-fw" aria-hidden="true"></i> {{ doi_clean }}</a>
-                </div>
-              {% endif %}
-            </div>
+          {% if page.date %}
+            <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
           {% endif %}
-        {% elsif page.venue and page.date %}
-          <p style="margin: 0;">Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
         </header>
       {% endunless %}
 
       <section class="page__content" itemprop="text">
         {{ content }}
-
-        {% if page.collection == 'publications' %}
-          {% include /components/citations.html
-              paperurl=page.paperurl
-              slidesurl=page.slidesurl
-              bibtexurl=page.bibtexurl
-          %}
-        {% else %}
-          {% include /components/citations.html
-              citation=page.citation
-              paperurl=page.paperurl
-              slidesurl=page.slidesurl
-              bibtexurl=page.bibtexurl
-          %}
-        {% endif %}
-
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
@@ -110,23 +55,9 @@ layout: default
 
       {% include post_pagination.html %}
     </div>
-
-    {% if site.comments.provider and page.comments %}
-      {% include comments.html %}
-    {% endif %}
   </article>
 
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
-      </div>
-    </div>
+  {% if site.comments.provider and page.comments %}
+    {% include comments.html %}
   {% endif %}
 </div>
