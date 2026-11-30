@@ -13,30 +13,60 @@ grade: "Distinction"
 excerpt: ""
 ---
 
-## Elective Modules
-
-<div class="borderless-table">
+## Course Modules
 
 #### Credit-Bearing Modules
 
-| Module Code | Module Title |
-| :--- | :--- |
-| BMAN61042 | Dissertation |
-| BMAN60261 | Workplace Research and Analysis Skills |
-| BMAN70051 | Multinationals and Comparative Employment Systems |
-| BMAN70222 | Employment Law |
-| BMAN70231 | HRM: Strategy and Practice | 
-| BMAN71242 | HRM: Context and Organisation | 
-| BMAN72382 | Employment Practice and Equality | 
-| BMAN72391 | Industrial Relations | 
-| BMAN71922 | International Labour Law and Regulation | 
-
-</div>
+<table class="borderless-table">
+  <tbody>
+    <tr>
+      <td><strong>BMAN61042</strong></td>
+      <td>Dissertation</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN60261</strong></td>
+      <td>Workplace Research and Analysis Skills</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN70051</strong></td>
+      <td>Multinationals and Comparative Employment Systems</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN70222</strong></td>
+      <td>Employment Law</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN70231</strong></td>
+      <td>HRM: Strategy and Practice</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN71242</strong></td>
+      <td>HRM: Context and Organisation</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN72382</strong></td>
+      <td>Employment Practice and Equality</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN72391</strong></td>
+      <td>Industrial Relations</td>
+    </tr>
+    <tr>
+      <td><strong>BMAN71922</strong></td>
+      <td>International Labour Law and Regulation</td>
+    </tr>
+  </tbody>
+</table>
 
 #### Audited Modules
-| Module Code | Module Title |
-| :--- | :--- |
-| BMAN71911 | Comparative Industrial Relations |
+<table class="borderless-table">
+  <tbody>
+    <tr>
+      <td><strong>BMAN71911</strong></td>
+      <td>Comparative Industrial Relations</td>
+    </tr>
+  </tbody>
+</table>
 
 
 ## Extra-Curriculars
