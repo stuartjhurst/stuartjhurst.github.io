@@ -301,7 +301,7 @@ defaults:
       path: ""
       type: education
     values:
-      layout: single
+      layout: education
       author_profile: true
       share: true
 
