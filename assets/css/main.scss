@@ -83,20 +83,64 @@
   cursor: pointer;
 }
 
-/* BORDERLESS TABLE FOR MODULE LIST */
+/* ==========================================================================
+   Borderless table with fixed first column and auto-wrapping second column
+   ========================================================================== */
+
+table.borderless-table,
+table.borderless-table thead,
+table.borderless-table tbody,
+table.borderless-table tr,
+table.borderless-table th,
+table.borderless-table td {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 table.borderless-table {
   width: 100% !important;
   table-layout: fixed !important;
+  margin-top: 0.75em;
+  margin-bottom: 1.25em;
 }
 
 table.borderless-table th,
 table.borderless-table td {
   vertical-align: top;
+  padding: 0.35em 0.75em 0.35em 0;
   overflow-wrap: break-word;
   word-wrap: break-word;
+  word-break: break-word;
 }
 
 table.borderless-table th:first-child,
 table.borderless-table td:first-child {
-  width: 11em !important; /* Adjust to your preferred label width, e.g., 140px */
+  width: 11em !important; /* Change to your preferred width, e.g., 140px or 9em */
+}
+
+table.borderless-table th:last-child,
+table.borderless-table td:last-child {
+  width: auto;
+  padding-right: 0;
+}
+
+@media (max-width: 48em) {
+  table.borderless-table,
+  table.borderless-table tbody,
+  table.borderless-table tr,
+  table.borderless-table th,
+  table.borderless-table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  table.borderless-table tr {
+    margin-bottom: 0.75em;
+  }
+
+  table.borderless-table th,
+  table.borderless-table td {
+    padding: 0.15em 0;
+  }
 }
