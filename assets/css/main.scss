@@ -76,3 +76,9 @@
 .archive h3 a {
   margin-top: 0;
 }
+
+/* Keep selected navigation links clickable on subpages */
+.greedy-nav .visible-links li.selected a {
+  pointer-events: auto;
+  cursor: pointer;
+}
