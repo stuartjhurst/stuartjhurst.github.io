@@ -10,6 +10,7 @@ dates: "September 2023 – September 2024"
 supervisor: "Professor Miguel Martinez-Lúcio"
 dissertation: "Everything Has Changed?: Dissecting the Ephemeral Optimism Within UK Industrial Relations During and After the COVID Pandemic"
 grade: "Distinction" 
+hide_archive_body: true
 ---
 
 ## Elective Modules
