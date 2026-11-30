@@ -39,6 +39,14 @@
     {% endif %}
 
     {% if post.collection == 'education' %}
+      {% assign work_title = post.thesis | default: post.dissertation %}
+      {% assign supervisor_name = post.supervisor | default: post.advisor %}
+      {% assign outcome_val = post.grade | default: post.outcome %}
+      {% assign has_top_group = false %}
+      {% if post.venue or post.dates or post.date or outcome_val %}
+        {% assign has_top_group = true %}
+      {% endif %}
+
       <div class="page__date" style="display: grid; grid-template-columns: auto auto 1fr; column-gap: 0.5em; row-gap: 0.2em; align-items: baseline;">
         {% if post.venue %}
           <i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i>
@@ -52,7 +60,12 @@
           <span>{% if post.dates %}{{ post.dates }}{% else %}{{ post.date | date: "%B %Y" }}{% endif %}</span>
         {% endif %}
 
-        {% assign work_title = post.thesis | default: post.dissertation %}
+        {% if outcome_val %}
+          <i class="fa fa-fw" aria-hidden="true"></i>
+          <strong>Grade/Outcome:</strong>
+          <span>{{ outcome_val }}</span>
+        {% endif %}
+
         {% if work_title %}
           {% assign type_lower = post.type | downcase %}
           {% if type_lower contains "master" or post.dissertation %}
@@ -60,28 +73,19 @@
           {% else %}
             {% assign work_label = "Thesis" %}
           {% endif %}
-          <i class="fa fa-fw" aria-hidden="true"></i>
-          <strong>{{ work_label }}:</strong>
-          <span><em>{{ work_title }}</em></span>
+          <i class="fa fa-fw"{% if has_top_group %} style="margin-top: 0.8em;"{% endif %} aria-hidden="true"></i>
+          <strong{% if has_top_group %} style="margin-top: 0.8em;"{% endif %}>{{ work_label }}:</strong>
+          <span{% if has_top_group %} style="margin-top: 0.8em;"{% endif %}><em>{{ work_title }}</em></span>
         {% endif %}
 
-        {% if post.supervisor %}
-          <i class="fa fa-fw" aria-hidden="true"></i>
-          <strong>Supervisor:</strong>
-          <span>{{ post.supervisor }}</span>
-        {% endif %}
-
-        {% assign outcome_val = post.grade | default: post.outcome %}
-        {% if outcome_val %}
-          <i class="fa fa-fw" aria-hidden="true"></i>
-          <strong>Grade/Outcome:</strong>
-          <span>{{ outcome_val }}</span>
-        {% endif %}
-
-        {% if post.examiners %}
-          <i class="fa fa-fw" aria-hidden="true"></i>
-          <strong>Examiners:</strong>
-          <span>{{ post.examiners }}</span>
+        {% if supervisor_name %}
+          {% assign sup_gap = false %}
+          {% if has_top_group and work_title == nil %}
+            {% assign sup_gap = true %}
+          {% endif %}
+          <i class="fa fa-fw"{% if sup_gap %} style="margin-top: 0.8em;"{% endif %} aria-hidden="true"></i>
+          <strong{% if sup_gap %} style="margin-top: 0.8em;"{% endif %}>Supervisor:</strong>
+          <span{% if sup_gap %} style="margin-top: 0.8em;"{% endif %}>{{ supervisor_name }}</span>
         {% endif %}
       </div>
     {% elsif post.collection == 'teaching' %}
