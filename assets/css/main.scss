@@ -82,3 +82,25 @@
   pointer-events: auto;
   cursor: pointer;
 }
+
+/* Borderless tables for degree module lists */
+.page__content .borderless-table table,
+.page__content .borderless-table thead,
+.page__content .borderless-table tbody,
+.page__content .borderless-table tr,
+.page__content .borderless-table th,
+.page__content .borderless-table td {
+  border: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+
+.page__content .borderless-table th,
+.page__content .borderless-table td {
+  padding-left: 0;
+  padding-right: 1.25em;
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+  text-align: left;
+  vertical-align: top;
+}
