@@ -60,6 +60,19 @@ layout: default
               <span>{{ supervisor_name }}</span>
             {% endif %}
 
+            {% assign outcome_val = page.grade | default: page.outcome %}
+            {% if outcome_val %}
+              <i class="fa fa-fw" aria-hidden="true"></i>
+              <strong>Grade/Outcome:</strong>
+              <span>{{ outcome_val }}</span>
+            {% endif %}
+
+            {% if page.examiners %}
+              <i class="fa fa-fw" aria-hidden="true"></i>
+              <strong>Examiners:</strong>
+              <span>{{ page.examiners }}</span>
+            {% endif %}
+
             {% if page.conferred or page.date %}
               <i class="fa fa-fw" aria-hidden="true" style="margin-top: 0.8em;"></i>
               <strong style="margin-top: 0.8em;">Conferred on:</strong>
