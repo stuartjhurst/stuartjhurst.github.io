@@ -83,42 +83,20 @@
   cursor: pointer;
 }
 
-/* Borderless tables for degree module lists */
-.page__content .borderless-table table {
-  table-layout: fixed;
-  width: 100%;
+/* BORDERLESS TABLE FOR MODULE LIST */
+table.borderless-table {
+  width: 100% !important;
+  table-layout: fixed !important;
 }
 
-.page__content .borderless-table table,
-.page__content .borderless-table thead,
-.page__content .borderless-table tbody,
-.page__content .borderless-table tr,
-.page__content .borderless-table th,
-.page__content .borderless-table td {
-  border: none !important;
-  border-bottom: none !important;
-  background: transparent !important;
-}
-
-.page__content .borderless-table th,
-.page__content .borderless-table td {
-  padding-left: 0;
-  padding-right: 1.25em;
-  padding-top: 0.25em;
-  padding-bottom: 0.25em;
-  text-align: left;
+table.borderless-table th,
+table.borderless-table td {
   vertical-align: top;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
-.page__content .borderless-table th:first-child,
-.page__content .borderless-table td:first-child {
-  width: 10.5em; /* Adjust to fit your longest module code */
-}
-
-@media (max-width: 600px) {
-  .page__content .borderless-table th:first-child,
-  .page__content .borderless-table td:first-child {
-    width: 8.5em;
-    padding-right: 0.75em;
-  }
+table.borderless-table th:first-child,
+table.borderless-table td:first-child {
+  width: 11em !important; /* Adjust to your preferred label width, e.g., 140px */
 }
