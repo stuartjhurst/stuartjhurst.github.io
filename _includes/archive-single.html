@@ -52,12 +52,6 @@
           <span>{% if post.dates %}{{ post.dates }}{% else %}{{ post.date | date: "%B %Y" }}{% endif %}</span>
         {% endif %}
 
-        {% if post.supervisor %}
-          <i class="fa fa-fw" aria-hidden="true"></i>
-          <strong>Supervisor:</strong>
-          <span>{{ post.supervisor }}</span>
-        {% endif %}
-
         {% assign work_title = post.thesis | default: post.dissertation %}
         {% if work_title %}
           {% assign type_lower = post.type | downcase %}
@@ -69,6 +63,12 @@
           <i class="fa fa-fw" aria-hidden="true"></i>
           <strong>{{ work_label }}:</strong>
           <span><em>{{ work_title }}</em></span>
+        {% endif %}
+
+        {% if post.supervisor %}
+          <i class="fa fa-fw" aria-hidden="true"></i>
+          <strong>Supervisor:</strong>
+          <span>{{ post.supervisor }}</span>
         {% endif %}
       </div>
     {% elsif post.collection == 'teaching' %}
