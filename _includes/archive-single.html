@@ -70,6 +70,19 @@
           <strong>Supervisor:</strong>
           <span>{{ post.supervisor }}</span>
         {% endif %}
+
+        {% assign outcome_val = post.grade | default: post.outcome %}
+        {% if outcome_val %}
+          <i class="fa fa-fw" aria-hidden="true"></i>
+          <strong>Grade/Outcome:</strong>
+          <span>{{ outcome_val }}</span>
+        {% endif %}
+
+        {% if post.examiners %}
+          <i class="fa fa-fw" aria-hidden="true"></i>
+          <strong>Examiners:</strong>
+          <span>{{ post.examiners }}</span>
+        {% endif %}
       </div>
     {% elsif post.collection == 'teaching' %}
       {% capture teaching_parts %}{% endcapture %}
