@@ -99,5 +99,7 @@ excerpt: ""
 
 ## Extra-Curriculars
 
-* **Mooting Society:** Competed in internal and inter-varsity mooting rounds.
-* **Pro Bono / Legal Clinic:** Assisted with client intake and legal research.
+* **Academic Representative for Law:** Gathered student feedback across law modules, raised course and assessment queries with teaching staff and department boards, and communicated updates back to the cohort.
+* **Faculty Representative for the Faculty of Arts and Social Sciences:** Represented student views across departments within the Faculty of Arts and Social Sciences, contributing to faculty-level discussions on teaching quality, student experience, and academic policy.
+* **Law Society:** Member
+* **Grizedale College**
