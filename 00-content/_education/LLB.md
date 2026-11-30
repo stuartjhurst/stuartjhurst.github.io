@@ -7,6 +7,8 @@ venue: "Lancaster University"
 location: "Lancaster, England"
 date: 2020-07-07
 dates: "September 2017 – July 2020"
+hide_archive_title: true
+hide_archive_body: true
 ---
 
 ## Elective Modules
