@@ -27,6 +27,18 @@ layout: default
         <header>
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
 
+          {% assign work_title = page.thesis | default: page.dissertation %}
+          {% assign supervisor_name = page.supervisor | default: page.advisor %}
+          {% assign grade_val = page.grade | default: page.outcome %}
+          {% assign has_top_group = false %}
+          {% if page.venue or page.dates or page.date or grade_val %}
+            {% assign has_top_group = true %}
+          {% endif %}
+          {% assign has_middle_group = false %}
+          {% if work_title or supervisor_name %}
+            {% assign has_middle_group = true %}
+          {% endif %}
+
           <div class="page__date" style="display: grid; grid-template-columns: auto auto 1fr; column-gap: 0.5em; row-gap: 0.2em; align-items: baseline;">
             {% if page.venue %}
               <i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i>
@@ -40,7 +52,12 @@ layout: default
               <span>{% if page.dates %}{{ page.dates }}{% else %}{{ page.date | date: "%B %Y" }}{% endif %}</span>
             {% endif %}
 
-            {% assign work_title = page.thesis | default: page.dissertation %}
+            {% if grade_val %}
+              <i class="fa fa-fw" aria-hidden="true"></i>
+              <strong>Grade:</strong>
+              <span>{{ grade_val }}</span>
+            {% endif %}
+
             {% if work_title %}
               {% assign type_lower = page.type | downcase %}
               {% if type_lower contains "master" or page.dissertation %}
@@ -48,35 +65,29 @@ layout: default
               {% else %}
                 {% assign work_label = "Thesis" %}
               {% endif %}
-              <i class="fa fa-fw" aria-hidden="true"></i>
-              <strong>{{ work_label }}:</strong>
-              <span><em>{{ work_title }}</em></span>
+              <i class="fa fa-fw"{% if has_top_group %} style="margin-top: 0.8em;"{% endif %} aria-hidden="true"></i>
+              <strong{% if has_top_group %} style="margin-top: 0.8em;"{% endif %}>{{ work_label }}:</strong>
+              <span{% if has_top_group %} style="margin-top: 0.8em;"{% endif %}><em>{{ work_title }}</em></span>
             {% endif %}
 
-            {% assign supervisor_name = page.supervisor | default: page.advisor %}
             {% if supervisor_name %}
-              <i class="fa fa-fw" aria-hidden="true"></i>
-              <strong>Supervisor:</strong>
-              <span>{{ supervisor_name }}</span>
-            {% endif %}
-
-            {% assign outcome_val = page.grade | default: page.outcome %}
-            {% if outcome_val %}
-              <i class="fa fa-fw" aria-hidden="true"></i>
-              <strong>Grade/Outcome:</strong>
-              <span>{{ outcome_val }}</span>
-            {% endif %}
-
-            {% if page.examiners %}
-              <i class="fa fa-fw" aria-hidden="true"></i>
-              <strong>Examiners:</strong>
-              <span>{{ page.examiners }}</span>
+              {% assign sup_gap = false %}
+              {% if has_top_group and work_title == nil %}
+                {% assign sup_gap = true %}
+              {% endif %}
+              <i class="fa fa-fw"{% if sup_gap %} style="margin-top: 0.8em;"{% endif %} aria-hidden="true"></i>
+              <strong{% if sup_gap %} style="margin-top: 0.8em;"{% endif %}>Supervisor:</strong>
+              <span{% if sup_gap %} style="margin-top: 0.8em;"{% endif %}>{{ supervisor_name }}</span>
             {% endif %}
 
             {% if page.conferred or page.date %}
-              <i class="fa fa-fw" aria-hidden="true" style="margin-top: 0.8em;"></i>
-              <strong style="margin-top: 0.8em;">Conferred on:</strong>
-              <span style="margin-top: 0.8em;">
+              {% assign conf_gap = false %}
+              {% if has_top_group or has_middle_group %}
+                {% assign conf_gap = true %}
+              {% endif %}
+              <i class="fa fa-fw"{% if conf_gap %} style="margin-top: 0.8em;"{% endif %} aria-hidden="true"></i>
+              <strong{% if conf_gap %} style="margin-top: 0.8em;"{% endif %}>Conferred on:</strong>
+              <span{% if conf_gap %} style="margin-top: 0.8em;"{% endif %}>
                 {% if page.conferred %}
                   {{ page.conferred }}
                 {% else %}
