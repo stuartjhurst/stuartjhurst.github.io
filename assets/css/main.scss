@@ -167,8 +167,15 @@ table.borderless-table td:last-child {
   line-height: 1.5;
 }
 
+.page__content .education-body h2 {
+  font-size: 23px !important; /* Slightly above 20px h3; adjust to 22px or 24px */
+  line-height: 1.3;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+
 .page__content .education-body h3 {
-  font-size: 22px !important;
+  font-size: 21px !important;
   line-height: 1.3;
   margin-top: 1.5em;
   margin-bottom: 0.5em;
