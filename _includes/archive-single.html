@@ -41,16 +41,16 @@
     {% if post.collection == 'education' %}
       {% if post.venue %}
         <p class="page__meta" style="margin-bottom: 0.2em;">
-          [<i class="fa fa-graduation-cap" aria-hidden="true"></i>] {{ post.venue }}{% if post.location %}, {{ post.location }}{% endif %}
+          <i class="fa fa-graduation-cap" aria-hidden="true"></i> {{ post.venue }}{% if post.location %}, {{ post.location }}{% endif %}
         </p>
       {% endif %}
       {% if post.dates %}
         <p class="page__meta" style="margin-top: 0; margin-bottom: 0.25em;">
-          [<i class="fa fa-calendar" aria-hidden="true"></i>] {{ post.dates }}
+          <i class="fa fa-calendar" aria-hidden="true"></i> {{ post.dates }}
         </p>
       {% elsif post.date %}
         <p class="page__meta" style="margin-top: 0; margin-bottom: 0.25em;">
-          [<i class="fa fa-calendar" aria-hidden="true"></i>] {{ post.date | date: "%B %Y" }}
+          <i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: "%B %Y" }}
         </p>
       {% endif %}
     {% elsif post.collection == 'teaching' %}
