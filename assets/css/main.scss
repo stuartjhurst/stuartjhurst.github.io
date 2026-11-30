@@ -101,12 +101,16 @@ table.borderless-table td {
 table.borderless-table {
   width: 100% !important;
   table-layout: fixed !important;
+  font-size: 1em !important;
+  line-height: 1.5;
   margin-top: 0.75em;
   margin-bottom: 1.25em;
 }
 
 table.borderless-table th,
 table.borderless-table td {
+  font-size: 1em !important;
+  line-height: 1.5;
   vertical-align: top;
   padding: 0.35em 0.75em 0.35em 0;
   overflow-wrap: break-word;
