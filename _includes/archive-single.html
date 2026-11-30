@@ -52,10 +52,10 @@
           <span>{% if post.dates %}{{ post.dates }}{% else %}{{ post.date | date: "%B %Y" }}{% endif %}</span>
         {% endif %}
 
-        {% if post.advisor %}
+        {% if post.supervisor %}
           <i class="fa fa-fw" aria-hidden="true"></i>
-          <strong>Advisor:</strong>
-          <span>{{ post.advisor }}</span>
+          <strong>Supervisor:</strong>
+          <span>{{ post.supervisor }}</span>
         {% endif %}
 
         {% assign work_title = post.thesis | default: post.dissertation %}
