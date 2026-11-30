@@ -34,16 +34,10 @@ layout: default
               <span>{{ page.venue }}{% if page.venue and page.location %}, {% endif %}{{ page.location }}</span>
             {% endif %}
 
-            {% if page.dates %}
+            {% if page.dates or page.date %}
               <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
               <strong>Dates:</strong>
-              <span>{{ page.dates }}</span>
-            {% endif %}
-
-            {% if page.advisor %}
-              <i class="fa fa-fw" aria-hidden="true"></i>
-              <strong>Advisor:</strong>
-              <span>{{ page.advisor }}</span>
+              <span>{% if page.dates %}{{ page.dates }}{% else %}{{ page.date | date: "%B %Y" }}{% endif %}</span>
             {% endif %}
 
             {% assign work_title = page.thesis | default: page.dissertation %}
@@ -57,6 +51,13 @@ layout: default
               <i class="fa fa-fw" aria-hidden="true"></i>
               <strong>{{ work_label }}:</strong>
               <span><em>{{ work_title }}</em></span>
+            {% endif %}
+
+            {% assign supervisor_name = page.supervisor | default: page.advisor %}
+            {% if supervisor_name %}
+              <i class="fa fa-fw" aria-hidden="true"></i>
+              <strong>Supervisor:</strong>
+              <span>{{ supervisor_name }}</span>
             {% endif %}
 
             {% if page.conferred or page.date %}
