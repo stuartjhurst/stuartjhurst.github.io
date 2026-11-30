@@ -15,7 +15,7 @@ excerpt: ""
 
 ## Course Modules
 
-#### Credit-Bearing Modules
+### Credit-Bearing Modules
 
 <table class="borderless-table">
   <tbody>
@@ -58,7 +58,7 @@ excerpt: ""
   </tbody>
 </table>
 
-#### Audited Modules
+### Audited Modules
 <table class="borderless-table">
   <tbody>
     <tr>
