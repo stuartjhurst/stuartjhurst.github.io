@@ -10,7 +10,7 @@ dates: "September 2017 – July 2020"
 excerpt: ""
 ---
 
-## Elective Modules
+## Course Modules
 
 ### First Year
 
