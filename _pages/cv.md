@@ -14,9 +14,10 @@ Education
 {% assign education_items = site.education | sort: "date" | reverse %}
 <ul>
 {% for item in education_items %}
-  <li>
-    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>, {{ item.venue }}{% if item.dates %}, {{ item.dates }}{% endif %}
-  </li>
+    <li>
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>, {{ item.venue }}
+      {% if item.period %}<br>{{ item.period }}{% endif %}
+    </li>
 {% endfor %}
 </ul>
 
