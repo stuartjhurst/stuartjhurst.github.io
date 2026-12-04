@@ -11,10 +11,14 @@ redirect_from:
 
 Education
 ======
-* PhD in Law, University of Bristol, 2028 (expected)
-* MSc in Human Resources Management and Industrial Relations, University of Manchester, 2024
-* LL.M. in Employment, Work, and Equality Law, University of Bristol, 2022
-* LL.B. (Hons) in Law, Lancaster University, 2020
+{% assign education_items = site.education | sort: "date" | reverse %}
+<ul>
+{% for item in education_items %}
+  <li>
+    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>, {{ item.venue }}{% if item.period %}, {{ item.period }}{% endif %}
+  </li>
+{% endfor %}
+</ul>
 
 Work experience
 ======
