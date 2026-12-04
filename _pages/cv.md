@@ -74,7 +74,7 @@ Professional Memberships
 {% endfor %}
 </ul>
 
-Service and :eadership
+Service and Leadership
 ======
 <ul>
 {% assign entries = site.service | sort: "date" | reverse %}
