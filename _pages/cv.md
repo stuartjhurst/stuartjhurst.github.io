@@ -23,20 +23,34 @@ Education
 
 Work experience
 ======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
-
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
-
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
+<ul>
+{% assign jobs = site.experience | sort: "date" | reverse %}
+{% for job in jobs %}
+  <li><strong>{{ job.title }}</strong>
+  {%- case job.type -%}
+    {%- when "research" -%}
+      , {{ job.project }}, {{ job.institution }}
+    {%- when "teaching" -%}
+      , {{ job.department }}, {{ job.institution }}
+    {%- when "industry" or "general" -%}
+      , {{ job.organization }}, {{ job.location }}
+    {%- when "administrative" -%}
+      , {{ job.department }}, {{ job.organization }}
+  {%- endcase %} ({{ job.period }})
+  {% if job.type == "research" and job.supervisor %}
+    <br>Supervisor: {{ job.supervisor }}
+  {% endif %}
+  {% if job.duties %}
+    <br>Duties included:
+    <ul>
+    {% for duty in job.duties %}
+      <li>{{ duty }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+  </li>
+{% endfor %}
+</ul>
   
 Skills
 ======
