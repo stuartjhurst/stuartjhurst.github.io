@@ -61,24 +61,19 @@ Skills
   * Sub-skill 2.3
 * Skill 3
 
-Publications
+Professional memberships
 ======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
+<ul>
+{% assign memberships = site.memberships | sort: "date" | reverse %}
+{% for membership in memberships %}
+  <li><strong>{{ membership.title }}</strong>, {{ membership.organization }} ({{ membership.period }})
+  {% if membership.number and membership.number != "" %}
+    <br>Membership/registration number: {{ membership.number }}
+  {% endif %}
+  </li>
+{% endfor %}
+</ul>
+
 Service and leadership
 ======
 <ul>
@@ -97,3 +92,21 @@ Service and leadership
   {%- endcase %} ({{ entry.period }})</li>
 {% endfor %}
 </ul>
+
+Publications
+======
+  <ul>{% for post in site.publications reversed %}
+    {% include archive-single-cv.html %}
+  {% endfor %}</ul>
+  
+Talks
+======
+  <ul>{% for post in site.talks reversed %}
+    {% include archive-single-talk-cv.html  %}
+  {% endfor %}</ul>
+  
+Teaching
+======
+  <ul>{% for post in site.teaching reversed %}
+    {% include archive-single-cv.html %}
+  {% endfor %}</ul>
