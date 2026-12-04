@@ -61,12 +61,12 @@ Skills
   * Sub-skill 2.3
 * Skill 3
 
-Professional memberships
+Professional Memberships
 ======
 <ul>
 {% assign memberships = site.memberships | sort: "date" | reverse %}
 {% for membership in memberships %}
-  <li><strong>{{ membership.title }}</strong>, {{ membership.organization }} ({{ membership.period }})
+    <li><strong>{{ membership.title }}</strong>{% if membership.postnominal %}, {{ membership.postnominal }}{% endif %}, {{ membership.organization }} ({{ membership.period }})
   {% if membership.number and membership.number != "" %}
     <br>Membership/registration number: {{ membership.number }}
   {% endif %}
@@ -74,7 +74,7 @@ Professional memberships
 {% endfor %}
 </ul>
 
-Service and leadership
+Service and :eadership
 ======
 <ul>
 {% assign entries = site.service | sort: "date" | reverse %}
