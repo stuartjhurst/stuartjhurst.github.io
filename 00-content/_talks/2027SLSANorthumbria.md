@@ -1,5 +1,5 @@
 ---
-title: "Presenter: '<...>'"
+title: "Presenter: 'A Canary in the Coal Mine: Moving Beyond Reasonable Adjustments to Address Psychosocial Risk'"
 collection: talks
 type: "Conference"
 permalink: /talks/2027SLSANorthumbria
