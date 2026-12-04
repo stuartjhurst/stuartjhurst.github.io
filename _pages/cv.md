@@ -70,17 +70,16 @@ Service and leadership
 <ul>
 {% assign entries = site.service | sort: "date" | reverse %}
 {% for entry in entries %}
-  <li><strong>{{ entry.title }}</strong>,
-  {% case entry.type %}
-    {% when "review" or "society" %}
-      {{ entry.organization }},
-    {% when "organiser" %}
-      {{ entry.event }}, {{ entry.institution }},
-    {% when "committee" %}
-      {{ entry.organization }}, {{ entry.department }}, {{ entry.institution }},
-    {% when "outreach" %}
-      {{ entry.event }},
-  {% endcase %}
-  {{ entry.period }}</li>
+  <li><strong>{{ entry.title }}</strong>
+  {%- case entry.type -%}
+    {%- when "review" or "society" -%}
+      , {{ entry.organization }}
+    {%- when "organiser" -%}
+      , {{ entry.event }}, {{ entry.institution }}
+    {%- when "committee" -%}
+      , {{ entry.organization }}, {{ entry.department }}, {{ entry.institution }}
+    {%- when "outreach" -%}
+      , {{ entry.event }}
+  {%- endcase %} ({{ entry.period }})</li>
 {% endfor %}
 </ul>
