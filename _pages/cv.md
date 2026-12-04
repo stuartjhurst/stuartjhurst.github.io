@@ -15,7 +15,7 @@ Education
 <ul>
 {% for item in education_items %}
   <li>
-    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>, {{ item.venue }}{% if item.period %}, {{ item.period }}{% endif %}
+    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>, {{ item.venue }}{% if item.dates %}, {{ item.dates }}{% endif %}
   </li>
 {% endfor %}
 </ul>
