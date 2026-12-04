@@ -245,6 +245,8 @@ collections:
     permalink: /:collection/:path/
   experience:
     output: false
+  memberships:
+    output: false
 
 
 # These settings control how pages and collections are included in the site
